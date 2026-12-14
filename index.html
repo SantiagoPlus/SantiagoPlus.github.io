@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portal Bahia: un espacio para leer, compartir ideas y encontrarnos como comunidad.">
+  <title>Portal Bahia — Un lugar para encontrarnos</title>
+  <link rel="stylesheet" href="assets/estilos.css">
+  <link rel="stylesheet" href="assets/portal.css">
+  <link rel="stylesheet" href="assets/components/layout.css">
+  <link rel="stylesheet" href="assets/elementos/preferences.css">
+  <style>
+    body[data-page="landing"] {
+      --desk-bg: #ebe7dd;
+    }
+    body[data-page="landing"] .landing-content {
+      min-height: calc(100svh - 56px);
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .landing-runway { position: relative; height: 157svh; }
+    .landing-stage {
+      position: sticky;
+      top: 0;
+      display: grid;
+      place-items: center;
+      min-height: calc(100svh - 104px);
+      padding: 32px clamp(24px, 7vw, 112px);
+    }
+    .landing-progress {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 2px;
+      overflow: hidden;
+    }
+    .landing-progress span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--accent-stamp);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    .landing-scroll-cue {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      justify-items: center;
+      gap: 5px;
+      color: var(--ink-muted);
+      transform: translate(-50%, -50%);
+      font: 10px var(--font-mono);
+    }
+    .landing-scroll-cue span:first-child { font-size: 23px; line-height: 1; }
+    .landing-scroll-cue span:last-child { font-size: 8px; }
+    .landing-composition {
+      width: min(100%, 42rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .landing-title {
+      margin: 0;
+      font: 800 clamp(2rem, 7vw, 4.75rem)/1.08 var(--font-display);
+      letter-spacing: -.035em;
+      text-shadow: 0 2px 12px rgba(28, 27, 25, .1);
+    }
+    .landing-concepts {
+      width: min(100%, 34ch);
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+    }
+    .landing-concept {
+      display: flex;
+      align-items: baseline;
+      gap: .65rem;
+      margin-top: .55rem;
+    }
+    .landing-concept:first-child { margin-top: 0; }
+    .landing-concept::before {
+      content: "•";
+      flex: none;
+      color: var(--accent-stamp);
+      font-size: .9rem;
+    }
+    .landing-concept p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font: 400 clamp(.95rem, 1.8vw, 1.12rem)/1.55 var(--font-mono);
+    }
+    .landing-content .landing-invitation {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(100%, 24rem);
+      margin-top: 1.8rem;
+      padding: 0;
+      background: transparent;
+      border: 0;
+    }
+    .landing-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      gap: .55rem;
+      padding: .65rem 1.35rem;
+      border: 1px solid var(--rule-color);
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      font: 500 .76rem var(--font-mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 12px rgba(28, 27, 25, .1);
+    }
+    .landing-cta:hover,
+    .landing-cta:focus-visible { background: var(--ink-primary); color: #f7f5ef; }
+    .landing-enhanced .landing-scroll-cue,
+    .landing-enhanced .landing-title,
+    .landing-enhanced .landing-concept,
+    .landing-enhanced .landing-invitation {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(14px);
+      transition: none;
+    }
+    .landing-enhanced .landing-scroll-cue { transform: translate(-50%, calc(-50% + 14px)); }
+    .landing-enhanced .landing-invitation { visibility: hidden; pointer-events: none; }
+    .landing-enhanced .landing-cta { visibility: hidden; }
+    @media (max-width: 600px) {
+      .landing-stage { padding-inline: 24px; }
+      .landing-concepts { max-width: 30ch; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .landing-runway { height: auto !important; }
+      .landing-stage { position: static !important; }
+      .landing-scroll-cue { display: none; }
+      .landing-progress { display: none; }
+      .landing-enhanced .landing-scroll-cue,
+      .landing-enhanced .landing-title,
+      .landing-enhanced .landing-concept,
+      .landing-enhanced .landing-invitation,
+      .landing-enhanced .landing-cta {
+        opacity: 1 !important;
+        visibility: visible !important;
+        filter: none !important;
+        transform: none !important;
+        pointer-events: auto !important;
+      }
+    }
+  </style>
+  <script defer src="assets/content.js"></script>
+  <script defer src="assets/elementos/navbar.js"></script>
+  <script defer src="assets/components/shell.js"></script>
+  <script defer src="assets/elementos/preferences.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="landing">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <main id="contenido" class="site-content landing-content">
+    <div class="landing-runway">
+      <section class="landing-stage" aria-labelledby="landing-title">
+        <div class="landing-progress" aria-hidden="true"><span></span></div>
+        <div class="landing-scroll-cue" aria-hidden="true"><span>↓</span><span>●</span></div>
+        <div class="landing-composition">
+          <h1 id="landing-title" class="landing-title">PortaL CiudaD</h1>
+          <ul class="landing-concepts" id="como-funciona" aria-label="Conceptos del portal">
+            <li class="landing-concept"><p>Comunidad y vida en común</p></li>
+            <li class="landing-concept"><p>Escenas de la vida cotidiana</p></li>
+            <li class="landing-concept"><p>Espacios que compartimos</p></li>
+            <li class="landing-concept"><p>Ideas y opiniones diversas</p></li>
+          </ul>
+          <div class="landing-invitation">
+            <a class="landing-cta" href="portal.html">Entrar al portal <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <noscript><p class="noscript-message">Podés recorrer la presentación. Para las herramientas y las notas de ejemplo, activá JavaScript.</p></noscript>
+  <script>
+    (() => {
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+      const body = document.body;
+      const scroller = document.querySelector("#contenido");
+      const runway = document.querySelector(".landing-runway");
+      const stage = document.querySelector(".landing-stage");
+      const progress = document.querySelector(".landing-progress span");
+      const cue = document.querySelector(".landing-scroll-cue");
+      const title = document.querySelector(".landing-title");
+      const concepts = [...document.querySelectorAll(".landing-concept")];
+      const invitation = document.querySelector(".landing-invitation");
+      const cta = document.querySelector(".landing-cta");
+      const clamp = (value) => Math.max(0, Math.min(1, value));
+      const smooth = (value) => 1 - Math.pow(1 - value, 3);
+      const range = (value, start, end) => clamp((value - start) / (end - start));
+      let frame = 0;
+
+      function paint() {
+        frame = 0;
+        const travel = Math.max(1, runway.offsetHeight - stage.offsetHeight);
+        const runwayTop = runway.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+        const p = clamp((scroller.scrollTop - runwayTop) / travel);
+        const reveal = (element, amount, y = 14, blur = 6, depth = true) => {
+          element.style.opacity = amount.toFixed(3);
+          element.style.filter = `blur(${((1 - amount) * blur).toFixed(2)}px)`;
+          const offset = ((1 - amount) * y).toFixed(2);
+          const scale = (0.96 + amount * 0.07).toFixed(3);
+          element.style.transform = depth
+            ? `translateY(${offset}px) scale(${scale})`
+            : `translate(-50%, calc(-50% + ${offset}px))`;
+        };
+
+        progress.style.transform = `scaleX(${p})`;
+        reveal(cue, 1 - smooth(range(p, 0, .14)), 20, 0, false);
+        reveal(title, smooth(range(p, .08, .34)), 22, 8);
+        concepts.forEach((item, index) => {
+          const start = .30 + index * .10;
+          const end = [.48, .58, .68, .76][index];
+          reveal(item, smooth(range(p, start, end)), 12, 4);
+        });
+        const ctaProgress = document.activeElement === cta ? 1 : smooth(range(p, .76, .95));
+        reveal(invitation, ctaProgress, 14, 5);
+        invitation.style.visibility = ctaProgress > 0 ? "visible" : "hidden";
+        cta.style.visibility = ctaProgress > 0 ? "visible" : "hidden";
+        invitation.style.pointerEvents = ctaProgress > .5 ? "auto" : "none";
+        invitation.setAttribute("aria-hidden", String(ctaProgress === 0));
+        cta.tabIndex = ctaProgress > .5 || document.activeElement === cta ? 0 : -1;
+      }
+
+      function schedulePaint() {
+        if (!frame) frame = requestAnimationFrame(paint);
+      }
+
+      function onMotionPreferenceChange() {
+        if (reducedMotion.matches) {
+          body.classList.remove("landing-enhanced");
+          for (const element of [cue, title, ...concepts, invitation]) {
+            element.removeAttribute("style");
+          }
+          progress.removeAttribute("style");
+          invitation.removeAttribute("aria-hidden");
+          cta.removeAttribute("style");
+          cta.removeAttribute("tabindex");
+        } else {
+          body.classList.add("landing-enhanced");
+          schedulePaint();
+        }
+      }
+
+      if (!reducedMotion.matches) body.classList.add("landing-enhanced");
+      scroller.addEventListener("scroll", schedulePaint, { passive: true });
+      window.addEventListener("resize", schedulePaint, { passive: true });
+      cta.addEventListener("blur", schedulePaint);
+      reducedMotion.addEventListener("change", onMotionPreferenceChange);
+      if (!reducedMotion.matches) paint();
+    })();
+  </script>
+</body>
+</html>

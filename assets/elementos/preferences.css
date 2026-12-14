@@ -1,0 +1,50 @@
+:root { --title-word-color: #755278; }
+.editorial-accent-word { color: var(--title-word-color); }
+.preferences-dialog {
+  box-sizing: border-box;
+  width: min(calc(100% - 32px), 28rem);
+  max-width: 28rem;
+  padding: 24px;
+  color: var(--ink-primary);
+  background: var(--paper-bg);
+  border: 1px solid var(--rule-color);
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 48px rgba(28, 27, 25, .24);
+}
+.preferences-dialog::backdrop { background: rgba(28, 27, 25, .48); }
+.preferences-dialog form { display: grid; gap: 14px; }
+.preferences-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+.preferences-heading .eyebrow, .preferences-heading h2 { margin: 0; }
+.preferences-heading h2 { font: 600 1.35rem/1.25 var(--font-display); }
+.preferences-close {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--rule-subtle);
+  color: var(--ink-primary);
+  background: transparent;
+  font: 24px/1 var(--font-mono);
+  cursor: pointer;
+}
+.preferences-color-label { font: 500 .75rem/1.5 var(--font-mono); }
+.preferences-dialog input[type="color"] {
+  width: 64px;
+  height: 44px;
+  padding: 3px;
+  border: 1px solid var(--rule-color);
+  background: var(--paper-bg);
+  cursor: pointer;
+}
+.preferences-help { margin: 0; color: var(--ink-secondary); font-size: .82rem; line-height: 1.55; }
+.preferences-reset {
+  justify-self: start;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule-color);
+  color: var(--ink-primary);
+  background: transparent;
+  font: 10px/1.5 var(--font-mono);
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .preferences-dialog { padding: 20px; }
+}
