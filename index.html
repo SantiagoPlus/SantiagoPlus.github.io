@@ -44,18 +44,21 @@
       transform-origin: left;
     }
     .landing-scroll-cue {
-      position: absolute;
-      top: 50%;
-      left: 50%;
       display: grid;
       justify-items: center;
-      gap: 5px;
+      gap: 4px;
+      margin-bottom: 1.7rem;
       color: var(--ink-muted);
-      transform: translate(-50%, -50%);
       font: 10px var(--font-mono);
     }
-    .landing-scroll-cue span:first-child { font-size: 23px; line-height: 1; }
-    .landing-scroll-cue span:last-child { font-size: 8px; }
+    .landing-scroll-arrow { font-size: 46px; line-height: 1; }
+    .landing-scroll-dot { font-size: 16px; line-height: 1; }
+    .landing-coming-soon {
+      color: var(--ink-secondary);
+      font: 500 .9rem/1.4 var(--font-mono) !important;
+      letter-spacing: .055em;
+      text-transform: uppercase;
+    }
     .landing-composition {
       width: min(100%, 42rem);
       display: flex;
@@ -121,8 +124,10 @@
     }
     .landing-cta:hover,
     .landing-cta:focus-visible { background: var(--ink-primary); color: #f7f5ef; }
-    .landing-enhanced .landing-scroll-cue,
     .landing-enhanced .landing-title,
+    .landing-enhanced .landing-scroll-arrow,
+    .landing-enhanced .landing-scroll-dot,
+    .landing-enhanced .landing-coming-soon,
     .landing-enhanced .landing-concept,
     .landing-enhanced .landing-invitation {
       opacity: 0;
@@ -130,19 +135,20 @@
       transform: translateY(14px);
       transition: none;
     }
-    .landing-enhanced .landing-scroll-cue { transform: translate(-50%, calc(-50% + 14px)); }
     .landing-enhanced .landing-invitation { visibility: hidden; pointer-events: none; }
     .landing-enhanced .landing-cta { visibility: hidden; }
     @media (max-width: 600px) {
       .landing-stage { padding-inline: 24px; }
       .landing-concepts { max-width: 30ch; }
+      .landing-scroll-cue { margin-bottom: 1.35rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       .landing-runway { height: auto !important; }
       .landing-stage { position: static !important; }
-      .landing-scroll-cue { display: none; }
       .landing-progress { display: none; }
-      .landing-enhanced .landing-scroll-cue,
+      .landing-enhanced .landing-scroll-arrow,
+      .landing-enhanced .landing-scroll-dot,
+      .landing-enhanced .landing-coming-soon,
       .landing-enhanced .landing-title,
       .landing-enhanced .landing-concept,
       .landing-enhanced .landing-invitation,
@@ -167,8 +173,12 @@
     <div class="landing-runway">
       <section class="landing-stage" aria-labelledby="landing-title">
         <div class="landing-progress" aria-hidden="true"><span></span></div>
-        <div class="landing-scroll-cue" aria-hidden="true"><span>↓</span><span>●</span></div>
         <div class="landing-composition">
+          <div class="landing-scroll-cue">
+            <span class="landing-scroll-arrow" aria-hidden="true">↓</span>
+            <span class="landing-scroll-dot" aria-hidden="true">•</span>
+            <span class="landing-coming-soon">PRÓXIMAMENTE..</span>
+          </div>
           <h1 id="landing-title" class="landing-title">PortaL CiudaD</h1>
           <ul class="landing-concepts" id="como-funciona" aria-label="Conceptos del portal">
             <li class="landing-concept"><p>Comunidad y vida en común</p></li>
@@ -193,7 +203,9 @@
       const runway = document.querySelector(".landing-runway");
       const stage = document.querySelector(".landing-stage");
       const progress = document.querySelector(".landing-progress span");
-      const cue = document.querySelector(".landing-scroll-cue");
+      const arrow = document.querySelector(".landing-scroll-arrow");
+      const dot = document.querySelector(".landing-scroll-dot");
+      const notice = document.querySelector(".landing-coming-soon");
       const title = document.querySelector(".landing-title");
       const concepts = [...document.querySelectorAll(".landing-concept")];
       const invitation = document.querySelector(".landing-invitation");
@@ -219,8 +231,11 @@
         };
 
         progress.style.transform = `scaleX(${p})`;
-        reveal(cue, 1 - smooth(range(p, 0, .14)), 20, 0, false);
-        reveal(title, smooth(range(p, .08, .34)), 22, 8);
+        const titleProgress = smooth(range(p, .08, .34));
+        reveal(arrow, 1 - smooth(range(p, 0, .16)), 22, 8);
+        reveal(dot, 1 - smooth(range(p, .08, .28)), 10, 5);
+        if (notice) reveal(notice, smooth(range(p, .18, .42)), 16, 6);
+        reveal(title, titleProgress, 22, 8);
         concepts.forEach((item, index) => {
           const start = .30 + index * .10;
           const end = [.48, .58, .68, .76][index];
@@ -242,7 +257,8 @@
       function onMotionPreferenceChange() {
         if (reducedMotion.matches) {
           body.classList.remove("landing-enhanced");
-          for (const element of [cue, title, ...concepts, invitation]) {
+          for (const element of [arrow, dot, notice, title, ...concepts, invitation]) {
+            if (!element) continue;
             element.removeAttribute("style");
           }
           progress.removeAttribute("style");
